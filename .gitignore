@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-journal
+uploads/
+*.log

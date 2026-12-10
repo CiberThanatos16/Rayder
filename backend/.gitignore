@@ -1,0 +1,28 @@
+# Dependencias (en cualquier carpeta)
+node_modules/
+
+#uploads
+uploads/
+
+#archivos de base de datos
+database.sqlite
+*.sqlite
+*.sqlite-journal
+
+# Variables de entorno (en cualquier carpeta)
+.env
+.env.*
+!.env.example
+
+# Builds
+dist/
+build/
+
+# Logs
+*.log
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
