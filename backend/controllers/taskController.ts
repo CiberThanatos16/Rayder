@@ -57,7 +57,7 @@ export async function updateTask(req: Request, res: Response) {
 
 export async function deleteTask(req: Request, res: Response) {
     try {
-        await taskImage.deleteImageForId(req.params.id);
+        await taskImage.deleteImageForId(String(req.params.id));
         await run("DELETE FROM connection WHERE from_task = ? OR to_task = ?", [req.params.id, req.params.id]);
         const result = await run("DELETE FROM task WHERE id = ?", [req.params.id]);
         if (result.changes === 0) return res.status(404).json({ error: "Tarea no encontrada" });

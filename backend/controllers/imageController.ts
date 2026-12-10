@@ -78,7 +78,7 @@ export function createImageHandlers(config: ImageConfig) {
 
     const deleteImage = async (req: Request, res: Response) => {
         try {
-            const deleted = await deleteImageForId(req.params.id);
+            const deleted = await deleteImageForId(String(req.params.id));
             if (!deleted) return res.status(404).json({ error: "Sin imagen" });
             res.status(204).send();
         } catch (err) {

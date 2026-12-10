@@ -1,6 +1,4 @@
-
-import { createClient } from "@libsql/client";
-import type { InValue } from "@libsql/client";
+import { createClient, type InValue } from "@libsql/client";
 
 if (!process.env.TURSO_DATABASE_URL) {
     throw new Error("Falta TURSO_DATABASE_URL");
@@ -17,11 +15,11 @@ const client = createClient({
 
 export async function run(
     sql: string,
-    params: InValue[] = []
+    params: unknown[] = []
 ) {
     const result = await client.execute({
         sql,
-        args: params,
+        args: params as InValue[],
     });
 
     return {
@@ -32,11 +30,11 @@ export async function run(
 
 export async function get<T>(
     sql: string,
-    params: InValue[] = []
+    params: unknown[] = []
 ): Promise<T | undefined> {
     const result = await client.execute({
         sql,
-        args: params,
+        args: params as InValue[],
     });
 
     return result.rows[0] as T | undefined;
@@ -44,11 +42,11 @@ export async function get<T>(
 
 export async function all<T>(
     sql: string,
-    params: InValue[] = []
+    params: unknown[] = []
 ): Promise<T[]> {
     const result = await client.execute({
         sql,
-        args: params,
+        args: params as InValue[],
     });
 
     return result.rows as unknown as T[];
