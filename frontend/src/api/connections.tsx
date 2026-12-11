@@ -1,6 +1,7 @@
 // #### AQUI SE OBTIENE LA CONEXION ENTRE LAS CARDS DESDE LA BASE DE DATOS
 
-const API_URL = "http://localhost:3000/api";
+import { API_URL } from "./config";
+// const API_URL = "http://localhost:3000/api";
 
 export interface Connection {
     id: number;

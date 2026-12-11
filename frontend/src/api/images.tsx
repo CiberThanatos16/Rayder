@@ -1,4 +1,6 @@
-const API_URL = "http://localhost:3000/api";
+
+import { API_URL, BASE_URL } from "./config";
+//const API_URL = "http://localhost:3000/api";
 
 export interface ImageResponse {
     filename: string;
@@ -33,5 +35,5 @@ export async function deleteImage(entity: ImageEntity, id: number | string): Pro
 }
 
 export function getImageUrl(filename: string): string {
-    return `http://localhost:3000/uploads/${filename}`;
+    return `${BASE_URL}/uploads/${filename}`;
 }
